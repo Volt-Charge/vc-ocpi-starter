@@ -1,0 +1,15 @@
+# Run the starter with `docker compose up`. State persists in ./state.json
+# on the host (mounted into the container). Tunnels in / out of localhost
+# are intentionally NOT included — use cloudflared/ngrok on the host side
+# so the public URL is stable across container restarts.
+
+services:
+  vc-ocpi-starter:
+    build: .
+    container_name: vc-ocpi-starter
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "${PORT:-8090}:8090"
+    volumes:
+      - ./state.json:/app/state.json

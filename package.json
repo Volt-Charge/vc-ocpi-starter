@@ -1,0 +1,27 @@
+{
+  "name": "vc-ocpi-starter",
+  "version": "0.1.0",
+  "description": "Minimal OCPI 2.2.1 peer server for connecting to evchargerhub.lk (or any other OCPI 2.2.1 hub). Stand it up, run the handshake, start receiving Location pushes — under an hour.",
+  "type": "module",
+  "private": false,
+  "license": "MIT",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "node dist/src/server.js",
+    "build": "tsc -p tsconfig.json",
+    "handshake": "tsx scripts/handshake.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "fastify": "^5.0.0",
+    "@fastify/cors": "^10.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.5.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
